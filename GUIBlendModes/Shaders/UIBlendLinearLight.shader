@@ -55,7 +55,7 @@ Shader "UI/BlendModes/LinearLight" {
             #pragma shader_feature DITHERING_NOISE
             
 
-            #if DITHERING_NOISE // :DX11VertexSM40
+            #if DITHERING_NOISE 
             struct appdata
             {
                 float4 vertex : POSITION;
@@ -70,9 +70,9 @@ Shader "UI/BlendModes/LinearLight" {
                 float4 texcoord1 : TEXCOORD1;
             };
 
-            // CBs for DX11VertexSM40
-            float4 _Color; // 32 (starting at cb0[2].x)
-            // Textures for DX11VertexSM40
+            
+            float4 _Color; 
+            
 
             v2f vert(appdata v)
             {
@@ -109,9 +109,9 @@ Shader "UI/BlendModes/LinearLight" {
                 float4 texcoord1 : TEXCOORD1;
             };
 
-            // CBs for DX11VertexSM40
-            float4 _Color; // 32 (starting at cb0[2].x)
-            // Textures for DX11VertexSM40
+            
+            float4 _Color; 
+            
 
             v2f vert(appdata v)
             {
@@ -135,16 +135,16 @@ Shader "UI/BlendModes/LinearLight" {
             #endif
 
 
-            #if DITHERING_NOISE // :DX11PixelSM40
+            #if DITHERING_NOISE 
             struct fout
             {
                 float4 sv_target : SV_Target;
             };
 
-            // CBs for DX11PixelSM40
-            // Textures for DX11PixelSM40
-            sampler2D _MainTex; // 0
-            sampler2D _GrabTexture; // 1
+            
+            
+            sampler2D _MainTex; 
+            sampler2D _GrabTexture; 
 
             fout frag(v2f inp)
             {
@@ -185,10 +185,10 @@ Shader "UI/BlendModes/LinearLight" {
                 float4 sv_target : SV_Target;
             };
 
-            // CBs for DX11PixelSM40
-            // Textures for DX11PixelSM40
-            sampler2D _MainTex; // 0
-            sampler2D _GrabTexture; // 1
+            
+            
+            sampler2D _MainTex; 
+            sampler2D _GrabTexture; 
 
             fout frag(v2f inp)
             {
